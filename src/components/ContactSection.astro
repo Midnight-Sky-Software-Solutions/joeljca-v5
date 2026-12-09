@@ -1,0 +1,65 @@
+<section class="max-w-4xl mx-auto px-6 sm:px-10 py-14 sm:py-20" aria-labelledby="contact-heading">
+	<span class="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">
+		<span class="w-2.5 h-2.5 rounded-full bg-brand-lime"></span>
+		Direct Connection
+	</span>
+	<h1 id="contact-heading" class="text-[40px] sm:text-[56px] font-bold text-brand-black leading-[1.1] tracking-[-0.02em] mb-6">
+		Get in Touch
+	</h1>
+	<p class="text-[20px] text-brand-dark leading-[1.6] max-w-2xl mb-10">
+		Want to talk association software, AI tooling for enterprise platforms, inclusive tech communities—or just say hello? Reach out directly.
+	</p>
+
+	<div class="bg-brand-white rounded-xl border border-gray-200 border-l-4 border-l-brand-aqua p-7 sm:p-8 shadow-sm mb-8">
+		<span class="block text-[13px] font-bold uppercase tracking-wider text-brand-medium mb-2">Primary Email</span>
+		<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+			<a href="mailto:me@joelj.ca" class="text-[26px] sm:text-[32px] font-bold text-brand-black hover:text-[#07829E] transition-colors">
+				me@joelj.ca
+			</a>
+			<button
+				id="copy-email"
+				type="button"
+				data-email="me@joelj.ca"
+				class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-brand-aqua text-brand-black font-semibold text-[15px] hover:brightness-105 transition-all"
+			>
+				Copy Email Address
+			</button>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+		<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-6 rounded-xl border border-gray-200 hover:border-brand-dark transition-colors group">
+			<div>
+				<span class="block font-bold text-[18px] text-brand-black">GitHub</span>
+				<span class="text-[14px] text-brand-medium">Code repositories &amp; experiments</span>
+			</div>
+			<span class="text-[20px] font-bold text-brand-dark group-hover:translate-x-1 transition-transform">→</span>
+		</a>
+
+		<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-6 rounded-xl border border-gray-200 hover:border-brand-dark transition-colors group">
+			<div>
+				<span class="block font-bold text-[18px] text-brand-black">LinkedIn</span>
+				<span class="text-[14px] text-brand-medium">Professional network &amp; APEGA work</span>
+			</div>
+			<span class="text-[20px] font-bold text-brand-dark group-hover:translate-x-1 transition-transform">→</span>
+		</a>
+	</div>
+</section>
+
+<script>
+	const copyButton = document.querySelector<HTMLButtonElement>("button#copy-email");
+
+	copyButton?.addEventListener("click", async () => {
+		const email = copyButton.dataset.email ?? "me@joelj.ca";
+
+		try {
+			await navigator.clipboard.writeText(email);
+			copyButton.textContent = "Copied!";
+			window.setTimeout(() => {
+				copyButton.textContent = "Copy Email Address";
+			}, 2500);
+		} catch {
+			copyButton.textContent = email;
+		}
+	});
+</script>

@@ -6,12 +6,22 @@ import logoMarkWhite from "../assets/brand/logo-mark-white.svg";
 interface Props {
 	title?: string;
 	description?: string;
+	activePage?: "home" | "work" | "about" | "writing" | "contact";
 }
 
 const {
 	title = "Joel Johnston — Application Developer & AI Builder",
 	description = "Application Developer and AI Builder in Edmonton, AB.",
+	activePage = "home",
 } = Astro.props;
+
+const navItems = [
+	{ id: "home", label: "Home", href: "/" },
+	{ id: "work", label: "Work", href: "/work" },
+	{ id: "about", label: "About", href: "/about" },
+	{ id: "writing", label: "Writing", href: "/writing" },
+	{ id: "contact", label: "Contact", href: "/contact" },
+] as const;
 ---
 
 <!doctype html>
@@ -44,11 +54,20 @@ const {
 				</a>
 
 				<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
-					<a href="/" class="text-[16px] font-semibold text-brand-black hover:text-brand-aqua transition-colors">Home</a>
-					<a href="/work" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">Work</a>
-					<a href="/about" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">About</a>
-					<a href="/writing" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">Writing</a>
-					<a href="/contact" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">Contact</a>
+					{navItems.map((item) => (
+						<a
+							href={item.href}
+							class:list={[
+								"text-[16px] transition-colors",
+								activePage === item.id
+									? "font-semibold text-brand-black"
+									: "font-medium text-brand-dark hover:text-brand-black",
+							]}
+							aria-current={activePage === item.id ? "page" : undefined}
+						>
+							{item.label}
+						</a>
+					))}
 				</nav>
 
 				<a
