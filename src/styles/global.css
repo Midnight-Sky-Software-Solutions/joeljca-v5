@@ -1,1 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+
+@theme {
+	--color-brand-aqua: #0AABCE;
+	--color-brand-lime: #80C042;
+	--color-brand-dark: #353535;
+	--color-brand-white: #FFFFFF;
+	--color-brand-black: #000000;
+	--color-brand-medium: #666666;
+
+	--font-heading: "Acumin Variable Concept", "Plus Jakarta Sans", "Inter", sans-serif;
+	--font-body: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+	--text-brand-h1: 75px;
+	--text-brand-h2: 46px;
+	--text-brand-lead: 28px;
+	--text-brand-body: 28px;
+
+	--leading-brand-h1: 1.05;
+	--leading-brand-h2: 1.15;
+	--leading-brand-copy: 1.45;
+
+	--tracking-brand-h1: -0.025em;
+	--tracking-brand-h2: -0.02em;
+}
+
+@layer base {
+	:root {
+		color-scheme: light;
+	}
+
+	html {
+		min-width: 320px;
+		scroll-behavior: smooth;
+		background-color: var(--color-brand-white);
+	}
+
+	body {
+		min-height: 100vh;
+		margin: 0;
+		font-family: var(--font-body);
+		color: var(--color-brand-dark);
+		background-color: var(--color-brand-white);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-heading);
+	}
+
+	h1 {
+		font-size: var(--text-brand-h1);
+		line-height: var(--leading-brand-h1);
+		letter-spacing: var(--tracking-brand-h1);
+	}
+
+	h2 {
+		font-size: var(--text-brand-h2);
+		line-height: var(--leading-brand-h2);
+		letter-spacing: var(--tracking-brand-h2);
+	}
+
+	::selection {
+		color: var(--color-brand-black);
+		background-color: var(--color-brand-aqua);
+	}
+}

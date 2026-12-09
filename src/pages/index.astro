@@ -1,16 +1,12 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Joel Johnston — Application Developer & AI Builder | joelj.ca"
+	description="Application Developer and AI Builder in Edmonton, AB."
+>
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-16">
+		<h1 class="text-brand-black">Joel Johnston</h1>
+	</section>
+</BaseLayout>

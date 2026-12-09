@@ -1,0 +1,104 @@
+---
+import "../styles/global.css";
+import logoFullLight from "../assets/brand/logo-full-light.svg";
+import logoMarkWhite from "../assets/brand/logo-mark-white.svg";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Joel Johnston — Application Developer & AI Builder",
+	description = "Application Developer and AI Builder in Edmonton, AB.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+
+	<body class="min-h-screen flex flex-col bg-brand-white text-brand-dark selection:bg-brand-aqua selection:text-brand-black">
+		<header class="sticky top-0 z-30 bg-brand-white/95 backdrop-blur-sm border-b border-gray-200">
+			<div class="max-w-6xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-8">
+				<a
+					href="/"
+					class="inline-flex items-center p-4 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
+					aria-label="Joel Johnston home"
+				>
+					<img
+						src={logoFullLight.src}
+						alt="Joel Johnston"
+						width="207"
+						height="58"
+						class="block w-[207px] h-auto"
+					/>
+				</a>
+
+				<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+					<a href="/" class="text-[16px] font-semibold text-brand-black hover:text-brand-aqua transition-colors">Home</a>
+					<a href="/work" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">Work</a>
+					<a href="/about" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">About</a>
+					<a href="/writing" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">Writing</a>
+					<a href="/contact" class="text-[16px] font-medium text-brand-dark hover:text-brand-black transition-colors">Contact</a>
+				</nav>
+
+				<a
+					href="/contact"
+					class="md:hidden px-3 py-2 rounded-lg border border-gray-300 text-[14px] font-semibold text-brand-dark hover:border-brand-aqua"
+				>
+					Contact
+				</a>
+			</div>
+		</header>
+
+		<main class="flex-1">
+			<slot />
+		</main>
+
+		<footer class="mt-auto bg-brand-dark text-brand-white">
+			<div class="max-w-6xl mx-auto px-6 sm:px-10 py-14">
+				<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-brand-white/15">
+					<div class="flex items-center gap-4">
+						<img
+							src={logoMarkWhite.src}
+							alt=""
+							aria-hidden="true"
+							width="48"
+							height="50"
+							class="block w-12 h-auto"
+						/>
+						<a
+							href="mailto:me@joelj.ca"
+							class="text-[15px] font-medium text-brand-white hover:text-brand-aqua transition-colors"
+						>
+							me@joelj.ca
+						</a>
+					</div>
+
+					<div class="flex flex-wrap items-center gap-6 text-[15px] font-medium">
+						<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-brand-white hover:text-brand-aqua transition-colors">GitHub</a>
+						<span class="text-brand-white/30" aria-hidden="true">•</span>
+						<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-brand-white hover:text-brand-aqua transition-colors">LinkedIn</a>
+					</div>
+				</div>
+
+				<div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-gray-300">
+					<p>© 2027 Joel Johnston. All rights reserved.</p>
+					<p class="inline-flex items-center gap-2">
+						<span class="w-2 h-2 rounded-full bg-brand-lime"></span>
+						Built with WCAG AA contrast and brand guidelines
+					</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
