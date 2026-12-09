@@ -1,24 +1,13 @@
 ---
-const articles = [
-	{
-		date: "2027-02-14",
-		tag: "AI / .NET",
-		title: "Adapting LLMs for Metadata-Driven Aptify AMS Workflows",
-		summary: "How structured database metadata, .NET plugin conventions, and targeted context windows help large language models reason accurately inside specialized association software.",
-	},
-	{
-		date: "2027-01-28",
-		tag: "Career",
-		title: "From Systems Analyst to Application Developer at APEGA",
-		summary: "Why starting in systems support gave me an unfair advantage when designing resilient internal business tools and member-facing portals.",
-	},
-	{
-		date: "2027-01-11",
-		tag: "Development",
-		title: "Bridging Legacy .NET/SQL Logic with Modern Sitefinity & Angular Member Portals",
-		summary: "Patterns for keeping external member portals responsive, accessible, and cleanly decoupled from complex back-office AMS rules.",
-	},
-] as const;
+import type { WordPressPost } from "../lib/wordpress";
+
+interface Props {
+	posts: WordPressPost[];
+	page: number;
+	totalPages: number;
+}
+
+const { posts, page, totalPages } = Astro.props;
 ---
 
 <section class="max-w-5xl mx-auto px-6 sm:px-10 py-14 sm:py-20" aria-labelledby="writing-heading">
@@ -34,21 +23,47 @@ const articles = [
 	</p>
 
 	<div class="divide-y divide-gray-200 border-y border-gray-200">
-		{articles.map((article) => (
+		{posts.map((post) => (
 			<article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 				<div class="space-y-1.5 max-w-3xl">
 					<div class="flex items-center gap-3 text-[13px]">
-						<time class="font-mono font-medium text-brand-medium" datetime={article.date}>{article.date}</time>
-						<span class="px-2.5 py-0.5 rounded bg-gray-100 text-brand-dark font-semibold">{article.tag}</span>
+						<time class="font-mono font-medium text-brand-medium" datetime={post.date}>
+							{post.date.slice(0, 10)}
+						</time>
 					</div>
 					<h2 class="text-[20px] sm:text-[22px] font-bold text-brand-black">
-						{article.title}
+						<a class="hover:text-brand-medium transition-colors" href={`/writing/${post.slug}`}>
+							{post.title}
+						</a>
 					</h2>
-					<p class="text-[15px] sm:text-[16px] text-brand-dark leading-[1.55]">
-						{article.summary}
-					</p>
+					<div
+						class="text-[15px] sm:text-[16px] text-brand-dark leading-[1.55] [&_a]:underline"
+						set:html={post.excerpt}
+					/>
 				</div>
 			</article>
 		))}
 	</div>
+
+	{totalPages > 1 && (
+		<nav class="flex items-center justify-between mt-8" aria-label="Writing pages">
+			{page > 1 ? (
+				<a
+					class="font-semibold text-brand-dark hover:text-brand-medium"
+					href={page === 2 ? "/writing" : `/writing/page/${page - 1}`}
+				>
+					← Newer posts
+				</a>
+			) : <span />}
+			<span class="text-sm text-brand-medium">Page {page} of {totalPages}</span>
+			{page < totalPages ? (
+				<a
+					class="font-semibold text-brand-dark hover:text-brand-medium"
+					href={`/writing/page/${page + 1}`}
+				>
+					Older posts →
+				</a>
+			) : <span />}
+		</nav>
+	)}
 </section>

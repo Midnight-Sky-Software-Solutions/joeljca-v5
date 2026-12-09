@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WritingList from "../components/WritingList.astro";
+import { getPostsFromWordPress } from "../lib/wordpress";
+
+const page = 1;
+const { posts, totalPages } = await getPostsFromWordPress(page);
 ---
 
 <BaseLayout
@@ -8,5 +12,5 @@ import WritingList from "../components/WritingList.astro";
 	description="Notes on association software development, enterprise AI, and resilient systems."
 	activePage="writing"
 >
-	<WritingList />
+	<WritingList posts={posts} page={page} totalPages={totalPages} />
 </BaseLayout>
