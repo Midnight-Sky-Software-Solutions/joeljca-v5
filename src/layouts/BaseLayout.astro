@@ -38,10 +38,10 @@ const navItems = [
 
 	<body class="min-h-screen flex flex-col bg-brand-white text-brand-dark selection:bg-brand-aqua selection:text-brand-black">
 		<header class="sticky top-0 z-30 bg-brand-white/95 backdrop-blur-sm border-b border-gray-200">
-			<div class="max-w-6xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-8">
+			<div class="max-w-6xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4 md:gap-8">
 				<a
 					href="/"
-					class="inline-flex items-center p-4 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
+					class="inline-flex items-center p-2 sm:p-4 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-aqua"
 					aria-label="Joel Johnston home"
 				>
 					<img
@@ -49,7 +49,7 @@ const navItems = [
 						alt="Joel Johnston"
 						width="207"
 						height="58"
-						class="block w-[207px] h-auto"
+						class="block w-[min(207px,48vw)] md:w-[207px] h-auto"
 					/>
 				</a>
 
@@ -70,12 +70,33 @@ const navItems = [
 					))}
 				</nav>
 
-				<a
-					href="/contact"
-					class="md:hidden px-3 py-2 rounded-lg border border-gray-300 text-[14px] font-semibold text-brand-dark hover:border-brand-aqua"
-				>
-					Contact
-				</a>
+				<details id="mobile-menu" class="group md:hidden">
+					<summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-gray-300 text-brand-dark hover:border-brand-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-aqua [&::-webkit-details-marker]:hidden">
+						<span class="sr-only">Menu</span>
+						<svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<path d="M4 6h16M4 12h16M4 18h16"></path>
+						</svg>
+						<svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<path d="M6 6l12 12M18 6L6 18"></path>
+						</svg>
+					</summary>
+					<nav aria-label="Mobile navigation" class="absolute top-full left-0 w-full border-b border-gray-200 bg-brand-white px-6 py-3 shadow-lg sm:px-10">
+						{navItems.map((item) => (
+							<a
+								href={item.href}
+								class:list={[
+									"block rounded px-3 py-3 text-[16px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-aqua",
+									activePage === item.id
+										? "font-semibold text-brand-black"
+										: "font-medium text-brand-dark hover:text-brand-black",
+								]}
+								aria-current={activePage === item.id ? "page" : undefined}
+							>
+								{item.label}
+							</a>
+						))}
+					</nav>
+				</details>
 			</div>
 		</header>
 
@@ -121,3 +142,26 @@ const navItems = [
 		</footer>
 	</body>
 </html>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>("#mobile-menu");
+
+	if (menu) {
+		document.addEventListener("click", (event) => {
+			if (event.target instanceof Node && !menu.contains(event.target)) {
+				menu.open = false;
+			}
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && menu.open) {
+				menu.open = false;
+				menu.querySelector("summary")?.focus();
+			}
+		});
+
+		window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+			if (event.matches) menu.open = false;
+		});
+	}
+</script>
