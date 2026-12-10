@@ -9,4 +9,100 @@ import ExperienceList from "../components/ExperienceList.astro";
 	activePage="work"
 >
 	<ExperienceList />
+
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-gray-200" aria-labelledby="projects-heading">
+		<span class="block text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">Selected Work</span>
+		<h2 id="projects-heading" class="text-[34px] sm:text-[46px] font-semibold text-brand-black leading-[1.15] mb-8">
+			Project Stories
+		</h2>
+
+		<div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+			<article class="bg-brand-white rounded-xl border border-gray-200 border-t-4 border-t-brand-aqua p-7 sm:p-8 shadow-sm">
+				<h3 class="text-[24px] sm:text-[26px] font-bold text-brand-black mb-4">CPD Modernization</h3>
+				<div class="space-y-4 text-[16px] sm:text-[17px] text-brand-dark leading-[1.7]">
+					<p>
+						My first project as a developer helped replace a continuing professional development program based on reporting activities and hours. The new program called for five required courses each year and a self-made continuing development plan (PACE plan).
+					</p>
+					<p>
+						A key technical risk was integrating with Crowd Wisdom, the learning management system hosting the courses. The existing Aptify integration could not set enrollment start and end dates to match each member’s annual renewal cycle. I explored Crowd Wisdom’s REST API and found that it supported subscribing members to courses with specific dates.
+					</p>
+					<p>
+						I built an Aptify Integration System to exchange messages with Crowd Wisdom, using existing framework facilities for payload and error logging. I also prototyped the Aptify schema and back-end endpoints alongside Angular portal pages, demonstrating that the technical requirements could be met.
+					</p>
+					<p>
+						I adapted the design for the final implementation as the high-level architecture changed. The resulting solution proved robust in production.
+					</p>
+				</div>
+			</article>
+
+			<article class="bg-brand-white rounded-xl border border-gray-200 border-t-4 border-t-brand-lime p-7 sm:p-8 shadow-sm">
+				<h3 class="text-[24px] sm:text-[26px] font-bold text-brand-black mb-4">Modernization of Legislation</h3>
+				<div class="space-y-4 text-[16px] sm:text-[17px] text-brand-dark leading-[1.7]">
+					<p>
+						My current focus is updating software systems for compliance with the new Professional Governance Act, which replaces the Engineering and Geoscience Act.
+					</p>
+					<p>
+						I’ve worked across the member portal, Aptify staff forms, back-end logic, and Aptify endpoints. A major challenge has been managing uncertainty as requirements and rules change.
+					</p>
+					<p>
+						I work closely with Business Analysts and the Architecture team to keep the business logic aligned with shifting requirements. The work has strengthened my ability to challenge assumptions, seek clarification, and communicate technical capabilities.
+					</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-gray-200" aria-labelledby="approach-heading">
+		<span class="block text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">My Approach</span>
+		<h2 id="approach-heading" class="text-[34px] sm:text-[46px] font-semibold text-brand-black leading-[1.15] mb-6">
+			How I Work
+		</h2>
+		<div class="space-y-4 text-[18px] text-brand-dark leading-[1.7] max-w-[68ch]">
+			<p>
+				My background in systems support still shapes how I work: I consider the needs of the business and focus first on delivering value. I aim to be pleasant to work with, whether I’m collaborating with IT colleagues or business stakeholders.
+			</p>
+			<p>
+				I take pride in my technical knowledge and have a reputation for troubleshooting and solving problems quickly and efficiently. When requirements are uncertain, I ask questions, challenge assumptions, and explain what the technology can do.
+			</p>
+		</div>
+	</section>
+
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-gray-200" aria-labelledby="timeline-heading">
+		<span class="block text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">Experience</span>
+		<h2 id="timeline-heading" class="text-[34px] sm:text-[46px] font-semibold text-brand-black leading-[1.15] mb-8">
+			My Path at APEGA
+		</h2>
+		<ol class="space-y-6 max-w-4xl">
+			<li class="border-l-4 border-brand-aqua pl-6">
+				<h3 class="text-[21px] font-bold text-brand-black">2019 – Systems Analyst</h3>
+				<p class="mt-2 text-[16px] sm:text-[17px] text-brand-dark leading-[1.7]">
+					I started in systems support, handling day-to-day troubleshooting, fixes, and software installations.
+				</p>
+			</li>
+			<li class="border-l-4 border-brand-aqua pl-6">
+				<h3 class="text-[21px] font-bold text-brand-black">2021–2024 – Modernization and Automation</h3>
+				<p class="mt-2 text-[16px] sm:text-[17px] text-brand-dark leading-[1.7]">
+					From late 2021, I joined a major modernization project while continuing to support the system. My work shifted toward build and deployment automation and moving releases through environments to production. One highlight was automating builds and deployments for custom Aptify .NET assemblies, replacing local builds and manual file copying.
+				</p>
+				<p class="mt-3 text-[16px] sm:text-[17px] text-brand-dark leading-[1.7]">
+					I also contributed to an Aptify upgrade, updates to the activity-based CPD system, and a Sitefinity upgrade, with a focus on migrations, automation, and scripts to resolve data quality defects.
+				</p>
+			</li>
+			<li class="border-l-4 border-brand-lime pl-6">
+				<h3 class="text-[21px] font-bold text-brand-black">2024 – Application Developer</h3>
+				<p class="mt-2 text-[16px] sm:text-[17px] text-brand-dark leading-[1.7]">
+					I moved into a developer role, building across Aptify, back-end integrations, and member-facing applications.
+				</p>
+			</li>
+		</ol>
+	</section>
+
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-gray-200" aria-labelledby="connect-heading">
+		<h2 id="connect-heading" class="text-[30px] sm:text-[36px] font-semibold text-brand-black leading-[1.15] mb-4">Let’s Connect</h2>
+		<p class="text-[18px] text-brand-dark leading-[1.7] mb-5">Interested in association technology, software development, or AI?</p>
+		<div class="flex flex-wrap gap-x-8 gap-y-3">
+			<a href="/writing" class="font-semibold text-[#07829E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-aqua">Read my writing <span aria-hidden="true">→</span></a>
+			<a href="/contact" class="font-semibold text-[#07829E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-aqua">Get in touch <span aria-hidden="true">→</span></a>
+		</div>
+	</section>
 </BaseLayout>
