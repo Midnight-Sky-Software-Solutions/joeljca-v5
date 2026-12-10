@@ -2,8 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import SkillGrid from "../components/SkillGrid.astro";
-import ExperienceList from "../components/ExperienceList.astro";
-import PersonalHighlights from "../components/PersonalHighlights.astro";
 ---
 
 <BaseLayout
@@ -13,6 +11,28 @@ import PersonalHighlights from "../components/PersonalHighlights.astro";
 	<Hero />
 	<div class="border-t border-gray-200"></div>
 	<SkillGrid />
-	<ExperienceList />
-	<PersonalHighlights />
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-gray-200" aria-labelledby="work-preview-heading">
+		<span class="block text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">Software Development &amp; Resume</span>
+		<h2 id="work-preview-heading" class="text-[34px] sm:text-[46px] font-semibold text-brand-black leading-[1.15] mb-5">
+			Work &amp; Technical Focus
+		</h2>
+		<p class="text-[18px] text-brand-dark leading-[1.7] max-w-[68ch] mb-6">
+			At APEGA, I build internal business software and member-facing portals, drawing on .NET, SQL Server, and experience with association technology. I’m also exploring how AI can support development on specialized platforms.
+		</p>
+		<a href="/work" class="inline-flex font-semibold text-[#07829E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-aqua">
+			Explore my work and experience <span class="ml-2" aria-hidden="true">→</span>
+		</a>
+	</section>
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-gray-200" aria-labelledby="about-preview-heading">
+		<span class="block text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">About Joel Johnston</span>
+		<h2 id="about-preview-heading" class="text-[34px] sm:text-[46px] font-semibold text-brand-black leading-[1.15] mb-5">
+			Beyond the keyboard
+		</h2>
+		<p class="text-[18px] text-brand-dark leading-[1.7] max-w-[68ch] mb-6">
+			I care about building inclusive communities as much as solid systems. Away from work, you’ll find me strength training, exploring Alberta’s trails, and making space for people who feel out of place.
+		</p>
+		<a href="/about" class="inline-flex font-semibold text-[#07829E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-aqua">
+			More about me <span class="ml-2" aria-hidden="true">→</span>
+		</a>
+	</section>
 </BaseLayout>
