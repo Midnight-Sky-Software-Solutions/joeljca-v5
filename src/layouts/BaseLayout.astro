@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import logoFullLight from "../assets/brand/logo-full-light.svg";
 import logoMarkWhite from "../assets/brand/logo-mark-white.svg";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface Props {
 	title?: string;
@@ -141,6 +143,8 @@ const navItems = [
 				</div>
 			</div>
 		</footer>
+		<Analytics />
+		<SpeedInsights />
 	</body>
 </html>
 
