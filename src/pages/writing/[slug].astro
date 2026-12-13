@@ -52,3 +52,40 @@ const { post } = Astro.props;
 		</article>
 	</section>
 </BaseLayout>
+
+<style>
+	.wordpress :global(h1),
+	.wordpress :global(h2),
+	.wordpress :global(h3),
+	.wordpress :global(h4),
+	.wordpress :global(h5),
+	.wordpress :global(h6) {
+		color: var(--color-brand-black);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.wordpress :global(h1) {
+		font-size: 2rem;
+	}
+
+	.wordpress :global(h2) {
+		font-size: 1.75rem;
+	}
+
+	.wordpress :global(h3) {
+		font-size: 1.5rem;
+	}
+
+	.wordpress :global(h4) {
+		font-size: 1.375rem;
+	}
+
+	.wordpress :global(h5) {
+		font-size: 1.25rem;
+	}
+
+	.wordpress :global(h6) {
+		font-size: 1.1875rem;
+	}
+</style>
