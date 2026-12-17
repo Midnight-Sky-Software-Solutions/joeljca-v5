@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import logoFullLight from "../assets/brand/logo-full-light.svg";
 import logoMarkWhite from "../assets/brand/logo-mark-white.svg";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -44,16 +43,10 @@ const navItems = [
 			<div class="max-w-6xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4 md:gap-8">
 				<a
 					href="/"
-					class="inline-flex items-center p-2 sm:p-4 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo"
-					aria-label="Joel Johnston home"
+					class="inline-flex items-center rounded font-heading text-lg font-bold whitespace-nowrap tracking-tight text-brand-dark transition-colors hover:text-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-indigo sm:text-xl"
+					aria-label="joelj.ca home"
 				>
-					<img
-						src={logoFullLight.src}
-						alt="Joel Johnston"
-						width="207"
-						height="58"
-						class="block w-[min(207px,48vw)] md:w-[207px] h-auto"
-					/>
+					Joel Johnston
 				</a>
 
 				<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
