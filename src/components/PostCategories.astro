@@ -12,7 +12,7 @@ const items = Object.values(categories ?? {});
 {items.length > 0 && (
 	<ul class="flex flex-wrap gap-2" aria-label="Categories">
 		{items.map((category) => (
-			<li class="px-2.5 py-0.5 rounded bg-gray-100 text-brand-dark text-[13px] font-semibold">
+			<li class="px-2.5 py-0.5 rounded bg-brand-white text-brand-dark text-[13px] font-semibold">
 				{category.name}
 			</li>
 		))}

@@ -13,7 +13,7 @@ const { posts, page, totalPages } = Astro.props;
 
 <section class="max-w-5xl mx-auto px-6 sm:px-10 py-14 sm:py-20" aria-labelledby="writing-heading">
 	<span class="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">
-		<span class="w-2.5 h-2.5 rounded-full bg-brand-aqua"></span>
+		<span class="w-2.5 h-2.5 rounded-full bg-brand-indigo"></span>
 		Field Notes &amp; Essays
 	</span>
 	<h1 id="writing-heading" class="text-[40px] sm:text-[56px] font-bold text-brand-black leading-[1.1] tracking-[-0.02em] mb-4">
@@ -23,7 +23,7 @@ const { posts, page, totalPages } = Astro.props;
 		Practical notes on association software development, adapting LLMs for specialized enterprise tooling, and lessons from building resilient systems.
 	</p>
 
-	<div class="divide-y divide-gray-200 border-y border-gray-200">
+	<div class="divide-y divide-brand-medium/20 border-y border-brand-medium/20">
 		{posts.map((post) => (
 			<article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 				<div class="space-y-1.5 max-w-3xl">
