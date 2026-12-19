@@ -1,0 +1,36 @@
+---
+import { getPostsFromWordPress } from "../lib/wordpress";
+import PostCategories from "./PostCategories.astro";
+
+const { posts } = await getPostsFromWordPress(1, 3);
+---
+
+{posts.length > 0 && (
+	<section class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-brand-medium/20" aria-labelledby="recent-posts-heading">
+		<span class="block text-[13px] font-bold uppercase tracking-widest text-brand-medium mb-3">Field Notes &amp; Essays</span>
+		<h2 id="recent-posts-heading" class="text-[34px] sm:text-[46px] font-semibold text-brand-black leading-[1.15] mb-8">
+			Recent writing
+		</h2>
+		<div class="divide-y divide-brand-medium/20 border-y border-brand-medium/20 mb-6">
+			{posts.map((post) => (
+				<article class="py-6 space-y-1.5 max-w-3xl">
+					<div class="flex flex-wrap items-center gap-3 pb-2 text-[13px]">
+						<time class="font-mono font-medium text-brand-medium" datetime={post.date}>
+							{post.date.slice(0, 10)}
+						</time>
+						<PostCategories categories={post.categories} />
+					</div>
+					<h3 class="text-[20px] sm:text-[22px] font-bold text-brand-black">
+						<a class="hover:text-brand-medium transition-colors" href={`/writing/${post.slug}`}>
+							{post.title}
+						</a>
+					</h3>
+					<div class="text-[15px] sm:text-[16px] text-brand-dark leading-[1.55] [&_a]:underline" set:html={post.excerpt} />
+				</article>
+			))}
+		</div>
+		<a href="/writing" class="inline-flex font-semibold text-brand-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-indigo">
+			Read all writing <span class="ml-2" aria-hidden="true">→</span>
+		</a>
+	</section>
+)}
