@@ -43,6 +43,19 @@ All commands are run from the root of the project, from a terminal:
 (`pip install "rendercv[full]==2.8"`, Python 3.12+). It reads
 `resume/Joel_Johnston_CV.yaml` and writes to `resume/rendercv_output/`.
 
+The [Resume workflow](.github/workflows/resume.yml) also renders it on GitHub
+Actions when the resume changes on `main`, or when run manually. Download the PDF
+and HTML from the `resume` artifact on the workflow run page.
+
+The phone number is deliberately left out because this repo is public. To include
+it in a private copy, pass it on the command line instead of editing the YAML:
+
+```sh
+npm run resume -- --cv.phone "+1 XXX-XXX-XXXX"
+```
+
+Run `npm run resume` again afterwards to remove it from the local output.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

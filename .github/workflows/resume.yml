@@ -1,0 +1,35 @@
+name: Resume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - resume/**
+      - package.json
+      - .github/workflows/resume.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - run: pip install "rendercv[full]==2.8"
+
+      - run: npm run resume
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: resume
+          path: |
+            resume/rendercv_output/*.pdf
+            resume/rendercv_output/*.html
+          if-no-files-found: error
