@@ -47,6 +47,10 @@ The [Resume workflow](.github/workflows/resume.yml) also renders it on GitHub
 Actions when the resume changes on `main`, or when run manually. Download the PDF
 and HTML from the `resume` artifact on the workflow run page.
 
+Runs on `main` also publish the PDF to the
+[`resume` release](https://github.com/Midnight-Sky-Software-Solutions/joeljca-v5/releases/tag/resume),
+which the website's Work page links to.
+
 The phone number is deliberately left out because this repo is public. To include
 it in a private copy, pass it on the command line instead of editing the YAML:
 

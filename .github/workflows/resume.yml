@@ -33,3 +33,25 @@ jobs:
             resume/rendercv_output/*.pdf
             resume/rendercv_output/*.html
           if-no-files-found: error
+
+  publish:
+    needs: render
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: resume-release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: resume
+
+      # The website links to this release by its fixed "resume" tag
+      - run: |
+          gh release view resume > /dev/null 2>&1 ||
+            gh release create resume --target "$GITHUB_SHA" --latest=false \
+              --title "Resume" --notes "The latest resume, updated automatically."
+          gh release upload resume Joel_Johnston_CV.pdf --clobber
