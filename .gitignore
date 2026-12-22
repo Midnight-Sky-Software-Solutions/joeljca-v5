@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# rendered resume
+rendercv_output/
+
 # dependencies
 node_modules/
 

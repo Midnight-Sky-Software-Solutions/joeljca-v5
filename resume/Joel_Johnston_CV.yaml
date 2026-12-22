@@ -1,0 +1,105 @@
+cv:
+  name: Joel Johnston
+  location: Edmonton, AB, Canada
+  email: me@joelj.ca
+  website: https://www.joelj.ca
+  social_networks:
+    - network: LinkedIn
+      username: joel-alexander-johnston
+    - network: GitHub
+      username: joelj1995
+
+  sections:
+    experience:
+      - company: The Association of Professional Engineers and Geoscientists of Alberta (APEGA)
+        position: Application Developer
+        start_date: 2024-08
+        end_date: present
+        location: Edmonton, AB
+        highlights:
+          - Develop and maintain custom software components supporting 70,000+ registrants across Aptify AMS customizations (C#, .NET, Microsoft SQL Server/T-SQL, JavaScript plugins), the member portal, and the public website (Angular / Sitefinity / ASP.NET with file-based JSON metadata endpoints).
+          - Connect external member experiences with back-end AMS APIs and third-party platforms, including REST API integrations with Crowd Wisdom LMS for continuing professional development (CPD) modernization.
+          - Translate regulatory requirements—including legislative transitions under the Professional Governance Act—into reliable production software and support ongoing data migrations across platform updates.
+          - Prototype workflows adapting Large Language Models (LLMs) to interact with Aptify's metadata-driven framework to accelerate association software development.
+
+      - company: The Association of Professional Engineers and Geoscientists of Alberta (APEGA)
+        position: Systems Analyst
+        start_date: 2019-11
+        end_date: 2024-07
+        location: Edmonton, AB
+        highlights:
+          - Served as a primary technical support and systems contact for core software platforms, troubleshooting production incidents using C# and Microsoft SQL Server/T-SQL and escalating defects to development.
+          - Created and implemented release plans to protect production stability, and built much of APEGA's build and deployment automation in Bamboo.
+          - Executed and supported complex data migrations, particularly during the legacy continuing professional development (CPD) project.
+
+      - company: Government of Alberta
+        position: Software Developer (Contract, Part-time)
+        start_date: 2020-01
+        end_date: 2020-03
+        location: Edmonton, AB (Remote)
+        highlights:
+          - Contributed to the launch of MyAlberta Notify (based on the open-source `govau/notify` codebase), used for high-volume email and SMS communications at the onset of the COVID-19 pandemic.
+          - Built a containerized local development environment in Docker Compose (Python/Flask), migrated file uploads from AWS S3 to Azure Blob Storage, and was extended to run load testing to verify system capacity.
+
+      - company: Pleasant Solutions
+        position: Software Developer
+        start_date: 2018-10
+        end_date: 2019-10
+        location: Edmonton, AB
+        highlights:
+          - Built full-stack web applications using ASP.NET MVC, C#, Microsoft SQL Server, jQuery, and Bootstrap to support operations for small and medium-sized businesses, leveraging schema-driven code generation (NHibernate Active Record).
+          - Designed and built a containerized task runner (Docker/Python) backed by a database queue for an MIT research team's database, enabling users to schedule arbitrary Python analysis scripts while isolating the production host.
+
+      - company: Dell Technologies
+        position: Intern Software Developer
+        start_date: 2016-05
+        end_date: 2017-08
+        location: Edmonton, AB
+        highlights:
+          - Developed internal Python web services and CLI tooling supporting automated test suites and continuous integration pipelines for VPLEX.
+          - Maintained version control workflows and automated unit tests to protect against defects.
+
+    education:
+      - institution: University of Alberta
+        area: Computing Science (Minor in Philosophy)
+        degree: BSc
+        start_date: 2014-09
+        end_date: 2018-06
+        location: Edmonton, AB
+
+    projects:
+      - name: Member Plus
+        date: 2026 – Present
+        summary: "Multi-tenant, headless Association Management SaaS"
+        highlights:
+          - Architected a multi-tenant AMS on .NET 11, ASP.NET Core Web API, SQL Server (Dapper + stored procedures, grate migrations), React Admin Console, and a YARP reverse proxy gateway; deployed to Azure Container Apps and Azure SQL Database via Bicep and GitHub Actions.
+          - Enforced defense-in-depth tenant isolation using composite (TenantId, EntityId) keys, SQL Server Row-Level Security (FILTER and BLOCK predicates), and fail-closed SESSION_CONTEXT connection factories; verified with xUnit and Testcontainers SQL Server integration tests plus Playwright E2E suites.
+          - Built a separate per-tenant OpenID Connect (OIDC) identity provider (OpenIddict, Authorization Code + PKCE) with custom Dapper stores, scoped SHA-256 hashed API keys, Stripe Connect Direct Charges, and an HMAC-signed outbound webhook dispatcher backed by a transactional outbox and SSRF protections.
+          - Published developer documentation and LLM-friendly integration guides (`/llms.txt`, split OpenAPI specs) alongside a separately hosted Next.js demo client to exercise cross-origin Member API and OIDC flows.
+
+      - name: joelj.ca
+        date: 2026
+        summary: "[joelj.ca](https://www.joelj.ca)"
+        highlights:
+          - Built a static-first portfolio and technical blog using Astro, strict TypeScript, and Tailwind CSS v4 with a runtime-validated headless WordPress REST API adapter and automated webhook rebuilds.
+
+    skills:
+      - label: Core Stack
+        details: Microsoft SQL Server, T-SQL, .NET, C#, ASP.NET
+      - label: Additional Technologies
+        details: Angular, Sitefinity, Aptify AMS, REST APIs, Python, Docker, Bamboo (CI/CD)
+
+design:
+  theme: engineeringresumes
+  page:
+    size: us-letter
+    top_margin: 0.6in
+    bottom_margin: 0.6in
+    left_margin: 0.6in
+    right_margin: 0.6in
+  colors:
+    body: "#0F172A"
+    name: "#0F172A"
+    connections: "#334155"
+    section_titles: "#6366F1"
+    links: "#6366F1"

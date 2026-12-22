@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "resume": "rendercv render resume/Joel_Johnston_CV.yaml --dont-generate-png"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
